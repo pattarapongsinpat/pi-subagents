@@ -18,24 +18,6 @@ pi install ./pi-subagents
 
 Restart Pi, then type `/subagents` to list agents and background runs. No separate npm install or companion extension is required.
 
-## Try it
-
-- “Ask a scout to locate the login handler and identify its tests.”
-- “Run a reviewer in the background to check the current diff. Keep working while it runs.”
-- “Have a worker fix the failing parser test, then report the files changed and the test result.”
-
-The running count updates when each agent starts and finishes. If you also install `pi-goal`, it waits for background jobs before continuing a goal.
-
-## Choose a model
-
-Ask Pi to use a specific model for a task, or supply the `model` field in a `subagent` tool call. Replace `provider/model-id` with a model available in your Pi configuration.
-
-```json
-{ "agent": "scout", "task": "Find the login tests", "model": "provider/model-id" }
-```
-
-To reuse that model for an agent, add `model: provider/model-id` to its Markdown header. A call-specific model takes priority over the agent file. Without either setting the agent inherits the parent model. The parent keeps its own model throughout.
-
 ## How delegation works
 
 - `subagent` takes `agent` and `task`. Optional fields are `cwd`, `model`, `thinking`, `background`, and `timeoutMs`. The timeout defaults to 15 minutes.
