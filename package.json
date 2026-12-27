@@ -1,0 +1,21 @@
+{
+  "name": "pi-subagents",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Delegate tasks to foreground or background agents in separate Pi processes.",
+  "type": "module",
+  "pi": {
+    "extensions": [
+      "./index.js"
+    ]
+  },
+  "scripts": {
+    "check": "node --check index.js && node --check agents.js && node --check test/fixtures/fake-pi.mjs",
+    "test": "node --test test/agents.test.mjs test/extension.test.mjs",
+    "verify": "npm run check && npm test"
+  },
+  "engines": {
+    "node": ">=22.19.0"
+  },
+  "license": "MIT"
+}
